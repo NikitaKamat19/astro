@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Daily Horoscope - AstroTalk</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="daily.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+    <h1>🔮 AstroTalk</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="daily.html">Daily Horoscope</a>
+        <a href="sign.html">Zodiac</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Daily Horoscope</h2>
+    <p id="todayDate"></p>
+
+    <div class="selector">
+        <select id="zodiacSelect">
+            <option value="">Select Your Zodiac Sign</option>
+            <option value="aries">♈ Aries</option>
+            <option value="taurus">♉ Taurus</option>
+            <option value="gemini">♊ Gemini</option>
+            <option value="cancer">♋ Cancer</option>
+            <option value="leo">♌ Leo</option>
+            <option value="virgo">♍ Virgo</option>
+            <option value="libra">♎ Libra</option>
+            <option value="scorpio">♏ Scorpio</option>
+            <option value="sagittarius">♐ Sagittarius</option>
+            <option value="capricorn">♑ Capricorn</option>
+            <option value="aquarius">♒ Aquarius</option>
+            <option value="pisces">♓ Pisces</option>
+        </select>
+    </div>
+
+    <div class="result-card" id="resultCard">
+        <h3 id="signName"></h3>
+        <p id="prediction"></p>
+        <div class="extras">
+            <span id="love"></span>
+            <span id="career"></span>
+            <span id="lucky"></span>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 AstroTalk Clone | Made by Shreyash</p>
+</footer>
+
+<script>
+
+const today = new Date();
+document.getElementById("todayDate").innerText =
+    today.toDateString();
+
+const horoscopes = {
+    aries: {
+        text: "Today is perfect for taking bold decisions. Trust your instincts.",
+        love: "❤️ Love: Passionate energy surrounds you.",
+        career: "💼 Career: A new opportunity may appear.",
+        lucky: "🍀 Lucky Number: 9"
+    },
+    taurus: {
+        text: "Focus on stability and financial planning today.",
+        love: "❤️ Love: Emotional balance improves relationships.",
+        career: "💼 Career: Hard work brings recognition.",
+        lucky: "🍀 Lucky Number: 6"
+    },
+    gemini: {
+        text: "Communication is your strength today.",
+        love: "❤️ Love: A meaningful conversation awaits.",
+        career: "💼 Career: Networking benefits you.",
+        lucky: "🍀 Lucky Number: 5"
+    },
+    cancer: {
+        text: "Take care of your emotional well-being.",
+        love: "❤️ Love: Romantic surprises possible.",
+        career: "💼 Career: Stay calm in challenges.",
+        lucky: "🍀 Lucky Number: 2"
+    },
+    leo: {
+        text: "Your confidence will shine brightly.",
+        love: "❤️ Love: Attraction increases today.",
+        career: "💼 Career: Leadership opportunity arises.",
+        lucky: "🍀 Lucky Number: 1"
+    },
+    virgo: {
+        text: "Organize your plans and focus on details.",
+        love: "❤️ Love: Honest talks strengthen bonds.",
+        career: "💼 Career: Productivity peaks.",
+        lucky: "🍀 Lucky Number: 7"
+    },
+    libra: {
+        text: "Balance is key in all areas of life.",
+        love: "❤️ Love: Harmony returns.",
+        career: "💼 Career: Collaboration helps.",
+        lucky: "🍀 Lucky Number: 4"
+    },
+    scorpio: {
+        text: "Trust your intuition today.",
+        love: "❤️ Love: Deep emotional connection.",
+        career: "💼 Career: Strategic decisions succeed.",
+        lucky: "🍀 Lucky Number: 8"
+    },
+    sagittarius: {
+        text: "Adventure and new ideas excite you.",
+        love: "❤️ Love: Fun moments ahead.",
+        career: "💼 Career: Travel opportunity possible.",
+        lucky: "🍀 Lucky Number: 3"
+    },
+    capricorn: {
+        text: "Stay disciplined and focused.",
+        love: "❤️ Love: Stability strengthens bonds.",
+        career: "💼 Career: Financial growth indicated.",
+        lucky: "🍀 Lucky Number: 10"
+    },
+    aquarius: {
+        text: "Creative ideas bring success.",
+        love: "❤️ Love: Unexpected message arrives.",
+        career: "💼 Career: Innovation pays off.",
+        lucky: "🍀 Lucky Number: 11"
+    },
+    pisces: {
+        text: "Listen to your inner voice.",
+        love: "❤️ Love: Emotional clarity improves.",
+        career: "💼 Career: Artistic projects succeed.",
+        lucky: "🍀 Lucky Number: 12"
+    }
+};
+
+document.getElementById("zodiacSelect").addEventListener("change", function() {
+    const value = this.value;
+    const card = document.getElementById("resultCard");
+
+    if (horoscopes[value]) {
+        card.style.display = "block";
+        document.getElementById("signName").innerText = this.options[this.selectedIndex].text;
+        document.getElementById("prediction").innerText = horoscopes[value].text;
+        document.getElementById("love").innerText = horoscopes[value].love;
+        document.getElementById("career").innerText = horoscopes[value].career;
+        document.getElementById("lucky").innerText = horoscopes[value].lucky;
+    } else {
+        card.style.display = "none";
+    }
+});
+
+</script>
+
+</body>
+</html>
